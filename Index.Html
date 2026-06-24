@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyke Turbo Cloner - Dashboard</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Lock Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .blur-bg {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="border-b border-gray-800 bg-gray-900/50 px-6 py-4 flex justify-between items-center sticky top-0 z-50 blur-bg">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-2 rounded-lg text-white font-bold text-xl shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-clone animate-pulse"></i>
+            </div>
+            <span class="text-xl font-extrabold tracking-wider text-white">VYKE TURBO <span class="text-blue-500">CLONER</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="bg-green-500/10 text-green-400 text-xs px-3 py-1.5 rounded-full border border-green-500/20 font-medium">
+                <span class="w-2 h-2 inline-block bg-green-500 rounded-full mr-1.5 animate-ping"></span> Engine Active
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Welcome Banner -->
+        <div class="mb-10 p-6 rounded-2xl bg-gradient-to-r from-blue-900/40 to-indigo-900/20 border border-blue-500/20 shadow-xl">
+            <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">Advance Mobile Cloner Dashboard</h1>
+            <p class="text-gray-400 text-sm md:text-base">Next-generation device virtualization engine. Premium modules are currently under deployment.</p>
+        </div>
+
+        <!-- Section Title -->
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-bold uppercase tracking-widest text-gray-400 border-l-4 border-blue-500 pl-3">Premium Customization Modules</h2>
+            <div class="text-sm text-amber-400 font-medium bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">
+                <i class="fa-solid fa-hourglass-half mr-1.5"></i> Unlocking Soon
+            </div>
+        </div>
+
+        <!-- Grid Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: Android ID -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <!-- Lock Overlay -->
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <!-- Content Behind Blur -->
+                <div class="opacity-40">
+                    <div class="text-blue-400 text-2xl mb-3"><i class="fa-solid fa-android"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">Android ID Customizer</h3>
+                    <p class="text-gray-400 text-xs">Generate random or custom Android IDs for each clone to bypass device identification.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: IMEI Changer -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <div class="opacity-40">
+                    <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-barcode"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">IMEI & IMSI Spoofer</h3>
+                    <p class="text-gray-400 text-xs">Spoof hardware IMEI numbers and SIM IMSI codes to simulate distinct mobile hardware configurations.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: MAC Address -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <div class="opacity-40">
+                    <div class="text-green-400 text-2xl mb-3"><i class="fa-solid fa-wifi"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">Mac Address Randomizer</h3>
+                    <p class="text-gray-400 text-xs">Mask original Wi-Fi and Bluetooth MAC addresses to completely decouple cloned apps from network tracking.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Device Brand / Model -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <div class="opacity-40">
+                    <div class="text-cyan-400 text-2xl mb-3"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">Device Model Masking</h3>
+                    <p class="text-gray-400 text-xs">Change Build.PROP parameters to fake device manufacturers (e.g., masking Samsung as OnePlus).</p>
+                </div>
+            </div>
+
+            <!-- Card 5: GPS Location Spoofer -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <div class="opacity-40">
+                    <div class="text-rose-400 text-2xl mb-3"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">Isolated GPS Engine</h3>
+                    <p class="text-gray-400 text-xs">Inject mock coordinates directly into cloned app isolated sandboxes without mock location detection flags.</p>
+                </div>
+            </div>
+
+            <!-- Card 6: Google Advertising ID -->
+            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
+                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
+                </div>
+                <div class="opacity-40">
+                    <div class="text-amber-400 text-2xl mb-3"><i class="fa-solid fa-rectangle-ad"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-1">GAID Reset Automation</h3>
+                    <p class="text-gray-400 text-xs">Automatically cycle Google Advertising IDs on every app initialization to prevent tracking profiles.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Countdown Logic Script -->
+    <script>
+        // Set target date to exactly 7 days from now dynamically
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 7);
+
+        function updateCountdowns() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // Calculations for days, hours, minutes and seconds
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            const displayString = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            // Inject string into all timers
+            const timers = document.querySelectorAll('.countdown-timer');
+            timers.forEach(timer => {
+                if (difference < 0) {
+                    timer.innerHTML = "MODULE READY";
+                    timer.classList.remove('text-amber-400');
+                    timer.classList.add('text-green-400');
+                } else {
+                    timer.innerHTML = displayString;
+                }
+            });
+        }
+
+        // Run immediately and then update every second
+        updateCountdowns();
+        setInterval(updateCountdowns, 1000);
+    </script>
+</body>
+</html>
