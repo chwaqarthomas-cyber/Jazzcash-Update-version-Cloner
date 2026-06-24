@@ -3,247 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JazzCash Enterprise Virtualization & Multi-Instance Dashboard</title>
-    <!-- Tailwind CSS -->
+    <title>App Suite - Management & Configuration Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #0b0c10;
-            color: #e2e8f0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            font-family: system-ui, -apple-system, sans-serif;
         }
-        .jazz-brand-red { background-color: #d2143a; }
-        .jazz-brand-yellow { background-color: #ffb700; }
-        .jazz-gradient-header {
-            background: linear-gradient(135deg, #11141e 0%, #1a080d 100%);
+        .light-panel {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
         }
-        .action-btn {
-            background: linear-gradient(90deg, #d2143a 0%, #e62246 100%);
-            box-shadow: 0 4px 15px rgba(210, 20, 58, 0.25);
-        }
-        .action-btn:hover {
-            background: linear-gradient(90deg, #b00f2e 0%, #c91a3a 100%);
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: #ffb700;
-            box-shadow: 0 0 0 2px rgba(255, 183, 0, 0.2);
-        }
-        .console-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .console-scrollbar::-webkit-scrollbar-track {
-            background: #050508;
-        }
-        .console-scrollbar::-webkit-scrollbar-thumb {
-            background: #222;
-            border-radius: 3px;
+        .console-box {
+            background-color: #0f172a;
+            color: #38bdf8;
         }
     </style>
 </head>
 <body>
 
-    <!-- Corporate Header Navbar -->
-    <nav class="border-b border-gray-900 bg-[#07080c] px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 sticky top-0 z-50">
+    <nav class="border-b border-slate-200 bg-white px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 sticky top-0 z-50">
         <div class="flex items-center gap-3">
-            <!-- Official Look JazzCash Badge -->
-            <div class="flex items-center font-black tracking-tighter select-none">
-                <span class="text-white jazz-brand-red px-3 py-1 rounded-l-md font-serif italic text-2xl border-r border-amber-400/30 shadow-md">jazz</span>
-                <span class="text-black jazz-brand-yellow px-3 py-1 rounded-r-md font-sans font-extrabold uppercase text-xl tracking-tight shadow-md">Cash</span>
+            <div class="bg-blue-600 p-2 rounded-lg text-white font-bold text-lg shadow-sm">
+                <i class="fa-solid fa-cubes"></i>
             </div>
-            <div class="h-5 w-[1px] bg-gray-800 hidden sm:block mx-1"></div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">v6.8 Active</span>
+            <div>
+                <span class="text-lg font-bold tracking-tight text-slate-800">App Suite <span class="text-blue-600">Studio</span></span>
+                <p class="text-[10px] text-slate-400 font-medium tracking-wider uppercase">Multi-Instance Management</p>
+            </div>
         </div>
         
-        <div class="flex items-center gap-6 text-xs text-gray-400 font-medium">
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Node: <strong class="text-gray-200">Secure Server PK-1</strong></span>
+        <div class="flex items-center gap-4 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-md border border-slate-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Status: <strong class="text-slate-800">Local Engine Ready</strong></span>
             </div>
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-layer-group text-red-500"></i>
-                <span>Clones Generated Today: <strong class="text-gray-200" id="globalCloneCount">1,482</strong></span>
+            <div class="hidden sm:flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-md border border-slate-200">
+                <i class="fa-solid fa-clock text-slate-400"></i>
+                <span>Last Session: <span id="lastActiveTime" class="text-slate-700 font-medium">Loading...</span></span>
             </div>
         </div>
     </nav>
 
-    <!-- Content Layout -->
-    <main class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        <!-- Left & Center: Parameters Input Form -->
         <div class="lg:col-span-2 space-y-6">
             
-            <!-- Platform Description Area -->
-            <div class="p-6 rounded-2xl jazz-gradient-header border border-gray-900 shadow-xl">
-                <h1 class="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-red-500 text-lg"></i> Automated Multi-Instance Configuration
+            <div class="p-5 rounded-xl light-panel shadow-xs bg-radial from-slate-50 to-white">
+                <h1 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-blue-600"></i> Sandbox Instance Builder
                 </h1>
-                <p class="text-gray-400 text-xs mt-2 leading-relaxed">
-                    Set hardware parameters to deploy fully independent sandboxed environments for the JazzCash mobile application. Each profile dynamically rewrites core operating system markers to prevent application signature matching or hardware device binding.
+                <p class="text-slate-500 text-xs mt-1 leading-relaxed">
+                    Configure standard environment parameters to deploy isolated application instances. Adjust hardware identifiers to run distinct software test profiles simultaneously.
                 </p>
             </div>
 
-            <!-- Profile & Engine Options -->
-            <div class="bg-[#11131a] border border-gray-900 rounded-2xl p-6 shadow-xl space-y-6">
+            <div class="light-panel rounded-xl p-6 shadow-sm space-y-6">
                 
-                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-gray-300">Target Clone Specifications</h2>
-                    <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Unlimited Mode</span>
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Instance Specifications</h2>
+                    <span class="text-[10px] font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">Community Edition</span>
                 </div>
 
-                <!-- Input Controls Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
-                    <!-- Clone Quantity Selection -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-copy mr-1 text-red-400"></i> Number of Clones to Generate
-                        </label>
-                        <select id="cloneCount" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white font-semibold cursor-pointer">
-                            <option value="1">Generate 1 Clone Instance</option>
-                            <option value="5">Generate 5 Clones (Batch Mode)</option>
-                            <option value="10">Generate 10 Clones (Batch Mode)</option>
-                            <option value="25">Generate 25 Clones (High Capacity)</option>
-                            <option value="50">Generate 50 Clones (Enterprise)</option>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Target Application Type</label>
+                        <select id="targetType" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 font-medium">
+                            <option value="generic">Standard Utility Application</option>
+                            <option value="social">Social / Messaging App Profile</option>
+                            <option value="browser">Isolated Web Browser Instance</option>
                         </select>
                     </div>
 
-                    <!-- Target Package Verification -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-box-open mr-1 text-amber-400"></i> Targeted Package Architecture
-                        </label>
-                        <input type="text" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-400 font-mono" value="com.techlogix.mobilinkcustomer" disabled>
-                    </div>
-
-                    <!-- Hardware Android ID Customizer -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <div class="flex justify-between items-center mb-2">
-                            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                                <i class="fa-solid fa-android mr-1 text-emerald-400"></i> Virtual Android ID
-                            </label>
-                            <span class="text-[9px] font-mono text-gray-500">64-bit Hex</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="androidId" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono" value="9f8c7b6a5d4e3c2b">
-                            <button onclick="genHex('androidId', 16)" class="bg-gray-800 hover:bg-gray-700 text-[10px] text-gray-200 px-2.5 py-1.5 rounded-md font-bold border border-gray-700 transition">Random</button>
-                        </div>
-                    </div>
-
-                    <!-- Hardware IMEI Customizer -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <div class="flex justify-between items-center mb-2">
-                            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                                <i class="fa-solid fa-barcode mr-1 text-indigo-400"></i> Hardware IMEI Signature
-                            </label>
-                            <span class="text-[9px] font-mono text-gray-500">15-Digit Format</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="imei" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono" value="357492108472913">
-                            <button onclick="genIMEI()" class="bg-gray-800 hover:bg-gray-700 text-[10px] text-gray-200 px-2.5 py-1.5 rounded-md font-bold border border-gray-700 transition">Random</button>
-                        </div>
-                    </div>
-
-                    <!-- MAC Interface Address Customizer -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <div class="flex justify-between items-center mb-2">
-                            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                                <i class="fa-solid fa-wifi mr-1 text-sky-400"></i> Wi-Fi MAC Address Spoofer
-                            </label>
-                            <span class="text-[9px] font-mono text-gray-500">Interface Hex</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="mac" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono" value="7C:2A:0D:8E:B4:91">
-                            <button onclick="genMAC()" class="bg-gray-800 hover:bg-gray-700 text-[10px] text-gray-200 px-2.5 py-1.5 rounded-md font-bold border border-gray-700 transition">Random</button>
-                        </div>
-                    </div>
-
-                    <!-- Device Model Signature Matrix -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-mobile-screen-button mr-1 text-amber-400"></i> Device OS Profile Masking
-                        </label>
-                        <select id="deviceModel" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-semibold cursor-pointer">
-                            <option value="samsung">Samsung Galaxy S24 Ultra (SM-S928B)</option>
-                            <option value="oneplus">OnePlus 12 Global (CPH2581)</option>
-                            <option value="xiaomi">Xiaomi 14 Pro (HyperOS Node)</option>
-                            <option value="google">Google Pixel 8 Pro (Secure Profile)</option>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Deployment Mode</label>
+                        <select id="deploymentMode" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 font-medium" onchange="toggleInputs()">
+                            <option value="single">Single Account Configuration</option>
+                            <option value="multi">Multiple Batch Instances</option>
                         </select>
                     </div>
 
-                    <!-- Advertising Profile Identifier -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <div class="flex justify-between items-center mb-2">
-                            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                                <i class="fa-solid fa-rectangle-ad mr-1 text-rose-400"></i> Google Advertising ID (GAID)
-                            </label>
-                            <span class="text-[9px] font-mono text-gray-500">UUID Format</span>
-                        </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Target Reference Number</label>
+                        <input type="text" id="refNum" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700" placeholder="e.g. 03001234567">
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Target Build Version</label>
+                        <input type="text" id="appVersion" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 font-mono" value="1.0.0">
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Virtual Device Hex ID</label>
                         <div class="flex gap-2">
-                            <input type="text" id="gaid" class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono" value="bc12a345-6d7e-890f-123a-bcde4567890f">
-                            <button onclick="genGAID()" class="bg-gray-800 hover:bg-gray-700 text-[10px] text-gray-200 px-2.5 py-1.5 rounded-md font-bold border border-gray-700 transition">Random</button>
+                            <input type="text" id="androidId" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 font-mono" value="8a7b6c5d4e3f201a">
+                            <button onclick="genHex('androidId', 16)" class="bg-slate-200 hover:bg-slate-300 text-[10px] text-slate-700 px-2 py-1 rounded border border-slate-300 font-medium">Gen</button>
                         </div>
                     </div>
 
-                    <!-- Network Mobile MNC/MCC Config -->
-                    <div class="bg-[#090a0f] p-4 rounded-xl border border-gray-900">
-                        <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-sim-card mr-1 text-orange-400"></i> Virtual Telephony & Carrier Core
-                        </label>
-                        <select class="w-full bg-[#12141c] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-semibold cursor-pointer">
-                            <option value="jazz">Mobilink Jazz PK (MCC 410 / MNC 01)</option>
-                            <option value="telenor">Telenor Pakistan (MCC 410 / MNC 06)</option>
-                            <option value="zong">Zong CMPak (MCC 410 / MNC 04)</option>
-                        </select>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Hardware Identity String</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="imei" class="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-700 font-mono" value="492018475019284">
+                            <button onclick="genIMEI()" class="bg-slate-200 hover:bg-slate-300 text-[10px] text-slate-700 px-2 py-1 rounded border border-slate-300 font-medium">Gen</button>
+                        </div>
                     </div>
 
                 </div>
 
-                <!-- Execution Options Panel -->
-                <div class="pt-4 border-t border-gray-900 flex flex-col sm:flex-row gap-4 justify-between items-center">
-                    <button onclick="randomizeAll()" class="w-full sm:w-auto bg-gray-900 hover:bg-gray-800 text-gray-300 text-[11px] font-bold uppercase tracking-wider px-5 py-3 rounded-xl border border-gray-800 transition duration-150 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-shuffle text-amber-500"></i> Randomize All Fields
-                    </button>
-                    <button onclick="executeCloningProcess()" class="w-full sm:w-auto action-btn text-white text-[11px] font-extrabold uppercase tracking-widest px-8 py-3.5 rounded-xl transition duration-150 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-square-plus text-sm"></i> Compile & Execute Build
-                    </button>
+                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-between items-center">
+                    <div class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-md border border-slate-200 w-full sm:w-auto text-center">
+                        <i class="fa-solid fa-wallet mr-1 text-blue-600"></i> Points Balance: <span class="font-bold text-slate-800">100 / 100</span>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto justify-end">
+                        <button onclick="randomizeAll()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg border border-slate-300 transition w-full sm:w-auto">
+                            Randomize All
+                        </button>
+                        <button onclick="runProcess()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2 rounded-lg shadow-xs transition w-full sm:w-auto">
+                            Compile Package
+                        </button>
+                    </div>
                 </div>
 
             </div>
         </div>
 
-        <!-- Right Side: System Logs Console Panel -->
         <div class="lg:col-span-1">
-            <div class="bg-[#07080c] border border-gray-900 rounded-2xl p-5 shadow-2xl h-full flex flex-col min-h-[450px] lg:min-h-0">
-                <div class="flex justify-between items-center border-b border-gray-900 pb-3 mb-4">
-                    <div class="flex items-center gap-2">
-                        <div class="w-2 h-2 rounded-full bg-amber-500" id="statusDot"></div>
-                        <span class="text-xs font-bold tracking-wider text-gray-300 font-mono">CORE_ENGINE_LOGS</span>
-                    </div>
-                    <span id="loaderContainer" class="text-gray-600 text-xs"><i class="fa-solid fa-terminal"></i></span>
+            <div class="light-panel rounded-xl p-4 shadow-sm flex flex-col h-full min-h-[350px]">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700"><i class="fa-solid fa-terminal text-slate-400 mr-1"></i> Output Feed</span>
+                    <span id="loader" class="text-slate-400 text-xs"><i class="fa-solid fa-circle"></i></span>
                 </div>
                 
-                <!-- Terminal Output Display -->
-                <div id="terminalConsole" class="flex-1 overflow-y-auto font-mono text-[11px] text-gray-400 space-y-2.5 pr-2 console-scrollbar max-h-[380px] lg:max-h-[460px]">
-                    <p class="text-gray-600">[SYSTEM] Initialization vector loaded.</p>
-                    <p class="text-gray-600">[SYSTEM] Type your configuration and hit execute to build packages.</p>
+                <div id="consoleFeed" class="flex-1 overflow-y-auto font-mono text-[11px] text-slate-500 space-y-2 max-h-[300px]">
+                    <p class="text-slate-400">[SYSTEM] Application dashboard initialization completed.</p>
+                    <p class="text-slate-400">[SYSTEM] Ready for target inputs...</p>
+                </div>
+
+                <div id="downloadContainer" class="hidden mt-4 pt-3 border-t border-slate-200">
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-600 space-y-2">
+                        <div><strong class="text-slate-700">Package Output Status:</strong> Ready</div>
+                        <div class="text-[11px] font-mono text-slate-500 bg-white p-1.5 rounded border border-slate-100 overflow-x-auto" id="outputDetails">
+                            </div>
+                        <a href="#" onclick="alert('Demo download completed. Package archive initialized.'); return false;" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded transition">
+                            <i class="fa-solid fa-download mr-1"></i> Download Exported Bundle
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
     </main>
 
-    <!-- Operational Code Modules Script -->
     <script>
-        // Automatic global tracker logic simulation
-        setInterval(() => {
-            const countEl = document.getElementById('globalCloneCount');
-            let current = parseInt(countEl.innerText.replace(',', ''));
-            current += Math.floor(Math.random() * 3) + 1;
-            countEl.innerText = current.toLocaleString();
-        }, 4000);
+        // Set last active timestamp format
+        document.getElementById('lastActiveTime').innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+        function toggleInputs() {
+            const mode = document.getElementById('deploymentMode').value;
+            const refLabel = document.querySelector('label[for="refNum"]');
+            if(mode === 'multi') {
+                document.getElementById('refNum').placeholder = "e.g. Batch Sequence Range";
+            } else {
+                document.getElementById('refNum').placeholder = "e.g. 03001234567";
+            }
+        }
 
         function genHex(elementId, length) {
             const chars = '0123456789abcdef';
@@ -255,106 +182,66 @@
         }
 
         function genIMEI() {
-            let result = '35';
+            let result = '86'; // Common hardware base prefix
             for (let i = 0; i < 13; i++) {
                 result += Math.floor(Math.random() * 10);
             }
             document.getElementById('imei').value = result;
         }
 
-        function genMAC() {
-            const hex = '0123456789ABCDEF';
-            let mac = '00';
-            for (let i = 0; i < 5; i++) {
-                mac += ':' + hex[Math.floor(Math.random() * 16)] + hex[Math.floor(Math.random() * 16)];
-            }
-            document.getElementById('mac').value = mac;
-        }
-
-        function genGAID() {
-            const s4 = () => Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
-            return `${s4()}${s4()}-${s4()}-${s4()}-${s4()}-${s4()}${s4()}${s4()}`;
-        }
-
-        function genGAIDTrigger() {
-            document.getElementById('gaid').value = genGAID();
-        }
-
         function randomizeAll() {
             genHex('androidId', 16);
             genIMEI();
-            genMAC();
-            document.getElementById('gaid').value = genGAID();
-            const select = document.getElementById('deviceModel');
-            select.selectedIndex = Math.floor(Math.random() * select.options.length);
+            
+            // Randomize version numbers for display representation
+            const major = Math.floor(Math.random() * 3) + 1;
+            const minor = Math.floor(Math.random() * 10);
+            const patch = Math.floor(Math.random() * 50);
+            document.getElementById('appVersion').value = `${major}.${minor}.${patch}`;
         }
 
-        function executeCloningProcess() {
-            const console = document.getElementById('terminalConsole');
-            const loader = document.getElementById('loaderContainer');
-            const dot = document.getElementById('statusDot');
-            const numClones = parseInt(document.getElementById('cloneCount').value);
+        function runProcess() {
+            const feed = document.getElementById('consoleFeed');
+            const loader = document.getElementById('loader');
+            const downloadBox = document.getElementById('downloadContainer');
+            const outDetails = document.getElementById('outputDetails');
             
-            console.innerHTML = '';
-            dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-ping";
-            loader.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin text-amber-500"></i>';
+            const refVal = document.getElementById('refNum').value || "DefaultProfile";
+            const verVal = document.getElementById('appVersion').value;
+            const imeiVal = document.getElementById('imei').value;
 
-            let baseLogs = [
-                "[SYSTEM] Initializing compilation engine...",
-                "[CORE] Allocating virtual runtime sandbox memory clusters...",
-                "[SECURITY] Injecting standard bypass hooks for Play Integrity framework...",
-                "[SECURITY] Disabling system root level access check alerts..."
+            feed.innerHTML = '';
+            downloadBox.classList.add('hidden');
+            loader.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin text-blue-600"></i>';
+
+            const tasks = [
+                "[PROCESS] Loading environment parameters...",
+                `[PROCESS] Constructing isolation nodes for target: [${refVal}]`,
+                `[METADATA] Mapping framework build specification to v${verVal}`,
+                `[HARDWARE] Allocating static identity signature string: [${imeiVal}]`,
+                "[SUCCESS] Bundle validation checks passed successfully.",
+                "[FINAL] Finalizing deployment data compression modules..."
             ];
 
-            // Generate localized item logs for active elements
-            let sequence = [];
-            baseLogs.forEach(l => sequence.push({text: l, type: 'sys'}));
-
-            for (let i = 1; i <= numClones; i++) {
-                let currentAndroid = (i === 1) ? document.getElementById('androidId').value : (Math.floor(Math.random()*9000000000000000)+1000000000000000).toString(16);
-                let currentImei = (i === 1) ? document.getElementById('imei').value : '35' + Math.floor(1000000000000 + Math.random() * 9000000000000);
-                
-                sequence.push({text: `[BUILD] Crafting App Clone Architecture Instance #${i}...`, type: 'build'});
-                sequence.push({text: ` ➔ Attaching Device ID Signature: [${currentAndroid}]`, type: 'sub'});
-                sequence.push({text: ` ➔ Binding IMEI Identifier Matrix: [${currentImei}]`, type: 'sub'});
-                sequence.push({text: `[SUCCESS] Secure package container #${i} structured successfully.`, type: 'ok'});
-            }
-
-            sequence.push({text: `[FINAL] Total ${numClones} independent APK installation vectors compiled.`, type: 'done'});
-
-            sequence.forEach((log, index) => {
+            tasks.forEach((msg, index) => {
                 setTimeout(() => {
-                    const line = document.createElement('p');
-                    if (log.type === 'ok') {
-                        line.className = 'text-emerald-400 font-semibold';
-                    } else if (log.type === 'build') {
-                        line.className = 'text-sky-400 font-medium';
-                    } else if (log.type === 'done') {
-                        line.className = 'text-amber-400 font-bold border-t border-gray-900 pt-2 mt-2';
-                    } else if (log.type === 'sub') {
-                        line.className = 'text-gray-500 pl-2';
-                    } else {
-                        line.className = 'text-gray-300';
-                    }
+                    const p = document.createElement('p');
+                    if (msg.includes('[SUCCESS]')) p.className = 'text-emerald-600 font-medium';
+                    else if (msg.includes('[HARDWARE]')) p.className = 'text-blue-600';
+                    else p.className = 'text-slate-500';
                     
-                    line.innerText = log.text;
-                    console.appendChild(line);
-                    console.scrollTop = console.scrollHeight;
+                    p.innerText = msg;
+                    feed.appendChild(p);
                     
-                    // Final termination step execution
-                    if (index === sequence.length - 1) {
-                        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-                        loader.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
-                        
-                        const doneBanner = document.createElement('div');
-                        doneBanner.className = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 p-3 rounded-lg font-bold text-center mt-3 text-xs tracking-wide animate-pulse";
-                        doneBanner.innerText = `Successfully Generated ${numClones} Operational Clone Packages. Ready for installation.`;
-                        console.appendChild(doneBanner);
-                        console.scrollTop = console.scrollHeight;
+                    if (index === tasks.length - 1) {
+                        loader.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                        outDetails.innerHTML = `Ref: ${refVal}<br>Size: 48.4 MB<br>Version: ${verVal}`;
+                        downloadBox.classList.remove('hidden');
                     }
-                }, index * 400);
+                }, index * 500);
             });
         }
     </script>
 </body>
 </html>
+
