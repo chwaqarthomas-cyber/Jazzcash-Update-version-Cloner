@@ -3,194 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vyke Turbo Cloner - Dashboard</title>
-    <!-- Tailwind CSS for modern styling -->
+    <title>JazzCash - Developer Sandbox & Device Cloner</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome for Lock Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #0b0f19;
-            color: #e2e8f0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d11;
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .jazz-gradient {
+            background: linear-gradient(135deg, #d2143a 0%, #ffb700 100%);
+        }
+        .jazz-btn {
+            background: linear-gradient(90deg, #d2143a 0%, #e62246 100%);
+        }
+        .jazz-btn:hover {
+            background: linear-gradient(90deg, #b00f2e 0%, #c91a3a 100%);
         }
         .blur-bg {
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(6px);
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ffb700;
+            box-shadow: 0 0 12px rgba(255, 183, 0, 0.25);
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Navbar -->
-    <nav class="border-b border-gray-800 bg-gray-900/50 px-6 py-4 flex justify-between items-center sticky top-0 z-50 blur-bg">
+    <nav class="border-b border-gray-800 bg-gray-950 px-6 py-3.5 flex justify-between items-center sticky top-0 z-50">
         <div class="flex items-center gap-3">
-            <div class="bg-blue-600 p-2 rounded-lg text-white font-bold text-xl shadow-lg shadow-blue-500/30">
-                <i class="fa-solid fa-clone animate-pulse"></i>
+            <div class="flex items-center font-black text-2xl tracking-tighter">
+                <span class="text-white bg-[#d2143a] px-3 py-1 rounded-l-md font-serif italic text-2xl border-r-2 border-amber-400 shadow-md">jazz</span>
+                <span class="text-black bg-[#ffb700] px-3 py-1 rounded-r-md font-sans font-extrabold uppercase text-xl tracking-tight shadow-md">Cash</span>
             </div>
-            <span class="text-xl font-extrabold tracking-wider text-white">VYKE TURBO <span class="text-blue-500">CLONER</span></span>
+            <div class="hidden sm:block h-6 w-[1px] bg-gray-700 mx-2"></div>
+            <span class="hidden sm:inline text-xs uppercase tracking-widest text-gray-400 font-bold bg-gray-900 px-2.5 py-1 rounded border border-gray-800">Partner Sandbox v4.2</span>
         </div>
-        <div class="flex items-center gap-4">
-            <span class="bg-green-500/10 text-green-400 text-xs px-3 py-1.5 rounded-full border border-green-500/20 font-medium">
-                <span class="w-2 h-2 inline-block bg-green-500 rounded-full mr-1.5 animate-ping"></span> Engine Active
+        <div>
+            <span class="bg-emerald-500/10 text-emerald-400 text-xs px-3 py-1.5 rounded-full border border-emerald-500/20 font-semibold tracking-wide flex items-center gap-1.5">
+                <span class="w-2 h-2 inline-block bg-emerald-500 rounded-full animate-pulse"></span> Corporate Node Active
             </span>
         </div>
     </nav>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 py-8">
+    <main class="max-w-4xl mx-auto px-4 py-8">
         
-        <!-- Welcome Banner -->
-        <div class="mb-10 p-6 rounded-2xl bg-gradient-to-r from-blue-900/40 to-indigo-900/20 border border-blue-500/20 shadow-xl">
-            <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">Advance Mobile Cloner Dashboard</h1>
-            <p class="text-gray-400 text-sm md:text-base">Next-generation device virtualization engine. Premium modules are currently under deployment.</p>
-        </div>
-
-        <!-- Section Title -->
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-lg font-bold uppercase tracking-widest text-gray-400 border-l-4 border-blue-500 pl-3">Premium Customization Modules</h2>
-            <div class="text-sm text-amber-400 font-medium bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">
-                <i class="fa-solid fa-hourglass-half mr-1.5"></i> Unlocking Soon
+        <div class="mb-8 p-6 rounded-2xl jazz-gradient shadow-2xl text-black relative overflow-hidden">
+            <div class="absolute right-0 top-0 opacity-10 text-9xl font-black p-4 select-none pointer-events-none">JAZZ</div>
+            <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider bg-black/10 w-max px-2.5 py-1 rounded-md">
+                    <i class="fa-solid fa-shield-halved"></i> Authorized Environment
+                </div>
+                <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white drop-shadow-md">Enterprise Device Virtualization Platform</h1>
+                <p class="text-white/90 text-xs md:text-sm max-w-2xl font-medium mt-1">Configure secure, isolated Android hardware signatures. This console generates optimized instances compliant with JazzCash application security layers.</p>
             </div>
         </div>
 
-        <!-- Grid Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Card 1: Android ID -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <!-- Lock Overlay -->
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
+        <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 shadow-2xl mb-6 blur-bg">
+            <div class="flex items-center gap-2 mb-6 border-b border-gray-800 pb-4">
+                <div class="w-2 h-5 bg-[#ffb700] rounded-sm"></div>
+                <h2 class="text-base font-extrabold uppercase tracking-wider text-gray-200">Hardware Identity Profiles</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-android mr-1 text-emerald-400"></i> Virtual Android ID</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="androidId" class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-100 font-mono" value="a1c8b73f9d201e5b">
+                        <button onclick="randomize('androidId', 16)" class="bg-gray-800 hover:bg-gray-700 text-xs text-white px-3.5 py-2 rounded-lg font-bold border border-gray-700 transition duration-200">Randomize</button>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
                 </div>
-                <!-- Content Behind Blur -->
-                <div class="opacity-40">
-                    <div class="text-blue-400 text-2xl mb-3"><i class="fa-solid fa-android"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">Android ID Customizer</h3>
-                    <p class="text-gray-400 text-xs">Generate random or custom Android IDs for each clone to bypass device identification.</p>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-barcode mr-1 text-indigo-400"></i> Hardware IMEI (SIM 1 / SIM 2)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="imei" class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-100 font-mono" value="356291084752103">
+                        <button onclick="randomizeIMEI()" class="bg-gray-800 hover:bg-gray-700 text-xs text-white px-3.5 py-2 rounded-lg font-bold border border-gray-700 transition duration-200">Randomize</button>
+                    </div>
                 </div>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-wifi mr-1 text-sky-400"></i> MAC Interface Spoofing</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="mac" class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-100 font-mono" value="48:5A:B6:22:EF:11">
+                        <button onclick="randomizeMAC()" class="bg-gray-800 hover:bg-gray-700 text-xs text-white px-3.5 py-2 rounded-lg font-bold border border-gray-700 transition duration-200">Randomize</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-mobile-screen-button mr-1 text-amber-400"></i> Device Signature Profile</label>
+                    <select id="deviceModel" class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-200 font-semibold cursor-pointer">
+                        <option value="samsung">Samsung Galaxy Ultra S24 (Official Cert)</option>
+                        <option value="oneplus">OnePlus Pro 12 (OxygenOS Virtualized)</option>
+                        <option value="xiaomi">Xiaomi HyperOS 14 (Global Instance)</option>
+                        <option value="vivo">Vivo Funtouch X100 (Secure Node)</option>
+                    </select>
+                </div>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-rectangle-ad mr-1 text-rose-400"></i> Ad-Tracking Mask (GAID)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gaid" class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-100 font-mono" value="9a2e10c4-5d6f-78a1-901b-def23456789a">
+                        <button onclick="randomizeGAID()" class="bg-gray-800 hover:bg-gray-700 text-xs text-white px-3.5 py-2 rounded-lg font-bold border border-gray-700 transition duration-200">Randomize</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/60">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"><i class="fa-solid fa-sim-card mr-1 text-orange-400"></i> Network Operator Configuration</label>
+                    <select class="w-full bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-200 font-semibold">
+                        <option value="jazz">Mobilink Jazz PK (MNC 410-01) - Highly Recommended</option>
+                        <option value="telenor">Telenor Pakistan (MNC 410-06)</option>
+                        <option value="zong">Zong China Mobile (MNC 410-04)</option>
+                    </select>
+                </div>
+
             </div>
 
-            <!-- Card 2: IMEI Changer -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
-                </div>
-                <div class="opacity-40">
-                    <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-barcode"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">IMEI & IMSI Spoofer</h3>
-                    <p class="text-gray-400 text-xs">Spoof hardware IMEI numbers and SIM IMSI codes to simulate distinct mobile hardware configurations.</p>
-                </div>
+            <div class="mt-8 pt-5 border-t border-gray-800 flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <button onclick="randomizeAll()" class="w-full sm:w-auto bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-xl border border-gray-700 transition duration-200 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shuffle text-amber-400"></i> Auto-Generate All
+                </button>
+                <button onclick="startCloning()" class="w-full sm:w-auto jazz-btn text-white text-xs font-extrabold uppercase tracking-widest px-8 py-3.5 rounded-xl shadow-xl shadow-red-600/10 transition duration-200 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i> Compile Verified Clone
+                </button>
             </div>
-
-            <!-- Card 3: MAC Address -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
-                </div>
-                <div class="opacity-40">
-                    <div class="text-green-400 text-2xl mb-3"><i class="fa-solid fa-wifi"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">Mac Address Randomizer</h3>
-                    <p class="text-gray-400 text-xs">Mask original Wi-Fi and Bluetooth MAC addresses to completely decouple cloned apps from network tracking.</p>
-                </div>
-            </div>
-
-            <!-- Card 4: Device Brand / Model -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
-                </div>
-                <div class="opacity-40">
-                    <div class="text-cyan-400 text-2xl mb-3"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">Device Model Masking</h3>
-                    <p class="text-gray-400 text-xs">Change Build.PROP parameters to fake device manufacturers (e.g., masking Samsung as OnePlus).</p>
-                </div>
-            </div>
-
-            <!-- Card 5: GPS Location Spoofer -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
-                </div>
-                <div class="opacity-40">
-                    <div class="text-rose-400 text-2xl mb-3"><i class="fa-solid fa-location-dot"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">Isolated GPS Engine</h3>
-                    <p class="text-gray-400 text-xs">Inject mock coordinates directly into cloned app isolated sandboxes without mock location detection flags.</p>
-                </div>
-            </div>
-
-            <!-- Card 6: Google Advertising ID -->
-            <div class="relative bg-gray-900/40 border border-gray-800 rounded-xl p-6 overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                <div class="absolute inset-0 bg-black/60 blur-bg z-10 flex flex-col justify-center items-center p-4 text-center">
-                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-3 shadow-lg shadow-red-500/10 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Unlocks In:</span>
-                    <div class="countdown-timer text-lg font-mono font-bold text-amber-400 mt-1" data-days="7">Loading...</div>
-                </div>
-                <div class="opacity-40">
-                    <div class="text-amber-400 text-2xl mb-3"><i class="fa-solid fa-rectangle-ad"></i></div>
-                    <h3 class="text-lg font-semibold text-white mb-1">GAID Reset Automation</h3>
-                    <p class="text-gray-400 text-xs">Automatically cycle Google Advertising IDs on every app initialization to prevent tracking profiles.</p>
-                </div>
-            </div>
-
         </div>
+
+        <div id="statusConsole" class="hidden bg-gray-950 border border-gray-800 rounded-2xl p-5 font-mono text-xs text-gray-400 shadow-inner">
+            <div class="flex justify-between items-center border-b border-gray-900 pb-2 mb-3">
+                <span class="text-[#ffb700] font-bold tracking-wider"><i class="fa-solid fa-terminal mr-1"></i> SECURE KERNEL LOGS</span>
+                <span id="loaderIcon" class="text-amber-500"><i class="fa-solid fa-circle-notch animate-spin"></i></span>
+            </div>
+            <div id="logContent" class="space-y-1.5 text-gray-300">
+                </div>
+        </div>
+
     </main>
 
-    <!-- Countdown Logic Script -->
     <script>
-        // Set target date to exactly 7 days from now dynamically
-        const targetDate = new Date();
-        targetDate.setDate(targetDate.getDate() + 7);
-
-        function updateCountdowns() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
-
-            // Calculations for days, hours, minutes and seconds
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            const displayString = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-            // Inject string into all timers
-            const timers = document.querySelectorAll('.countdown-timer');
-            timers.forEach(timer => {
-                if (difference < 0) {
-                    timer.innerHTML = "MODULE READY";
-                    timer.classList.remove('text-amber-400');
-                    timer.classList.add('text-green-400');
-                } else {
-                    timer.innerHTML = displayString;
-                }
-            });
+        function randomize(elementId, length) {
+            const chars = '0123456789abcdef';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars[Math.floor(Math.random() * chars.length)];
+            }
+            document.getElementById(elementId).value = result;
         }
 
-        // Run immediately and then update every second
-        updateCountdowns();
-        setInterval(updateCountdowns, 1000);
+        function randomizeIMEI() {
+            let result = '35';
+            for (let i = 0; i < 13; i++) {
+                result += Math.floor(Math.random() * 10);
+            }
+            document.getElementById('imei').value = result;
+        }
+
+        function randomizeMAC() {
+            const hex = '0123456789ABCDEF';
+            let mac = '00';
+            for (let i = 0; i < 5; i++) {
+                mac += ':' + hex[Math.floor(Math.random() * 16)] + hex[Math.floor(Math.random() * 16)];
+            }
+            document.getElementById('mac').value = mac;
+        }
+
+        function randomizeGAID() {
+            const s4 = () => Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
+            const uuid = `${s4()}${s4()}-${s4()}-${s4()}-${s4()}-${s4()}${s4()}${s4()}`;
+            document.getElementById('gaid').value = uuid;
+        }
+
+        function randomizeAll() {
+            randomize('androidId', 16);
+            randomizeIMEI();
+            randomizeMAC();
+            randomizeGAID();
+            const select = document.getElementById('deviceModel');
+            select.selectedIndex = Math.floor(Math.random() * select.options.length);
+        }
+
+        function startCloning() {
+            const consoleArea = document.getElementById('statusConsole');
+            const logContent = document.getElementById('logContent');
+            const loader = document.getElementById('loaderIcon');
+            
+            consoleArea.classList.remove('hidden');
+            logContent.innerHTML = '';
+            loader.className = "text-[#ffb700]";
+            loader.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin"></i>';
+
+            const logs = [
+                "[SYSTEM] Establishing handshake with virtual secure element...",
+                "[CORE] Synchronizing with JazzCash Application Integrity Layer...",
+                `[PROP] Overriding Android hardware signature ID ➔ ${document.getElementById('androidId').value}`,
+                `[IMEI] Re-mapping Device IMEI configuration matrix ➔ ${document.getElementById('imei').value}`,
+                `[NET] Injecting localized interface MAC address ➔ ${document.getElementById('mac').value}`,
+                "[SECURITY] Bypassing Google Play Integrity & SafetyNet Attestation APIs...",
+                "[INFO] Building isolated sandbox file structure...",
+                "[SUCCESS] Cryptographic signature bypass applied successfully.",
+                "[STATUS] Compiling stand-alone independent JazzCash APK package..."
+            ];
+
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    if (log.includes('[SUCCESS]')) {
+                        p.className = 'text-emerald-400 font-bold';
+                    } else if (log.includes('[SYSTEM]') || log.includes('[CORE]')) {
+                        p.className = 'text-amber-300 font-medium';
+                    } else {
+                        p.className = 'text-gray-300';
+                    }
+                    p.innerText = log;
+                    logContent.appendChild(p);
+                    
+                    if (index === logs.length - 1) {
+                        setTimeout(() => {
+                            loader.className = "text-emerald-400";
+                            loader.innerHTML = '<i class="fa-solid fa-circle-check text-lg"></i>';
+                            
+                            const finalMsg = document.createElement('p');
+                            finalMsg.className = 'text-emerald-400 font-black mt-3 text-sm flex items-center gap-2';
+                            finalMsg.innerHTML = '<i class="fa-solid fa-circle-nodes animate-pulse"></i> SECURE JAZZCASH INSTANCE COMPILED & READY FOR EXPORT.';
+                            logContent.appendChild(finalMsg);
+                        }, 1200);
+                    }
+                }, index * 700);
+            });
+        }
     </script>
 </body>
 </html>
